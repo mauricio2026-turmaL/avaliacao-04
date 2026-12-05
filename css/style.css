@@ -1,0 +1,568 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-coral: #FF6F59;
+  --cor-teal: #0E4F4F;
+  --cor-creme: #FFF4E0;
+  --cor-manga: #FFC857;
+  --cor-tinta: #2B2B2B;
+  --cor-branco: #FFFFFF;
+
+  --fonte-titulo: 'Fraunces', serif;
+  --fonte-texto: 'Work Sans', sans-serif;
+
+  --largura-maxima: 1140px;
+  --raio: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--cor-tinta);
+  background-color: var(--cor-creme);
+  line-height: 1.6;
+  overflow-x: hidden; /* garante que nada force rolagem horizontal */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao-primario {
+  background-color: var(--cor-coral);
+  color: var(--cor-branco);
+}
+
+.secao-cabecalho {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 2.5rem;
+}
+
+.secao-cabecalho h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.secao-cabecalho p {
+  color: #555;
+}
+
+/* ==========================================================================
+   HEADER / NAV
+   ========================================================================== */
+
+.topo {
+  background-color: var(--cor-teal);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topo-container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cor-branco);
+  text-decoration: none;
+}
+
+.nav ul {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav a {
+  color: var(--cor-branco);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--cor-manga);
+}
+
+/* Menu hamburguer — escondido no desktop */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background-color: var(--cor-branco);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Estado aberto do menu (classe adicionada via JS) */
+.menu-toggle.ativo span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.menu-toggle.ativo span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.ativo span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.hero {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-texto {
+  flex: 1;
+}
+
+.hero-texto h1 {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-sub {
+  max-width: 46ch;
+  color: #4a4a4a;
+  margin-bottom: 2rem;
+}
+
+.hero-imagem {
+  flex: 1;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background-color: var(--cor-manga);
+}
+
+.hero-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* corta a imagem mantendo proporção, sem distorcer */
+  object-position: center;
+}
+
+/* ==========================================================================
+   SABORES (cards de produtos)
+   ========================================================================== */
+
+.sabores {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.grade-sabores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+}
+
+.card-sabor {
+  background-color: var(--cor-branco);
+  border-radius: var(--raio);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-sabor figure {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--cor-manga);
+}
+
+.card-sabor figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card-sabor-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-sabor-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-sabor-info p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.card-sabor-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preco {
+  font-weight: 600;
+  color: var(--cor-teal);
+}
+
+.botao-adicionar {
+  background-color: var(--cor-teal);
+  color: var(--cor-branco);
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.botao-adicionar:hover {
+  background-color: #0a3838;
+}
+
+.botao-adicionar.adicionado {
+  background-color: var(--cor-coral);
+}
+
+/* ==========================================================================
+   SOBRE
+   ========================================================================== */
+
+.sobre {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.sobre-imagem {
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background-color: var(--cor-teal);
+}
+
+.sobre-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sobre-texto {
+  flex: 1;
+}
+
+.sobre-texto h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.sobre-texto p {
+  color: #4a4a4a;
+  margin-bottom: 1rem;
+  max-width: 50ch;
+}
+
+/* ==========================================================================
+   CONTATO / FORMULÁRIO
+   ========================================================================== */
+
+.contato {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 7rem; /* espaço extra embaixo por causa da barra de resumo */
+}
+
+.form-contato {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-largo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo textarea {
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: var(--cor-branco);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--cor-coral);
+  outline-offset: 1px;
+}
+
+.form-contato .botao {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* ==========================================================================
+   RESUMO DO PEDIDO
+   ========================================================================== */
+
+.resumo-pedido {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* a área vazia ao redor da caixa não bloqueia cliques */
+}
+
+.resumo-caixa {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 1.5rem;
+  background-color: var(--cor-teal);
+  color: var(--cor-branco);
+  border-radius: var(--raio) var(--raio) 0 0;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.resumo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.resumo-cabecalho h3 {
+  font-size: 1rem;
+}
+
+.resumo-total {
+  font-weight: 600;
+  color: var(--cor-manga);
+}
+
+.resumo-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-height: 4.5rem;
+  overflow-y: auto;
+}
+
+.resumo-lista li {
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resumo-lista button {
+  background: none;
+  border: none;
+  color: var(--cor-branco);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.resumo-vazio {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  background: none !important;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.rodape {
+  background-color: var(--cor-tinta);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.rodape-container p {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.logo-rodape {
+  color: var(--cor-branco);
+  margin-bottom: 0.6rem;
+}
+
+.rodape-copy {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .grade-sabores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-texto h1 {
+    font-size: 2.4rem;
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--cor-teal);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav.ativo {
+    max-height: 260px;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    padding: 1rem 1.5rem 1.5rem;
+    gap: 1rem;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero-texto h1 {
+    font-size: 2rem;
+  }
+
+  .hero-imagem {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .sobre {
+    flex-direction: column-reverse;
+  }
+
+  .grade-sabores {
+    grid-template-columns: 1fr;
+  }
+
+  .form-contato {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-lista {
+    max-height: 6.5rem;
+  }
+}

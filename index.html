@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gelato Maré | Sorveteria Artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="topo">
+    <div class="topo-container">
+      <a href="#inicio" class="logo">Gelato Maré</a>
+
+      <!-- Menu hamburguer: visível só no mobile -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="navPrincipal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sabores">Sabores</a></li>
+          <li><a href="#sobre">Nossa história</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Gelato que lembra verão o ano inteiro.</h1>
+        <p class="hero-sub">Sorvetes cremosos, sorbets de fruta fresca e combinações que a gente inventa na colher mesmo. Vem experimentar.</p>
+        <a href="#sabores" class="botao botao-primario">Ver sabores</a>
+      </div>
+
+      <div class="hero-imagem">
+        <img src="img/principal.jpg" alt="Taça de gelato com frutas frescas">
+      </div>
+    </section>
+
+    <!-- ===================== SABORES (Produtos) ===================== -->
+    <section class="sabores" id="sabores">
+      <div class="secao-cabecalho">
+        <h2>Nossos sabores</h2>
+        <p>Escolha seus favoritos e monte o seu pedido.</p>
+      </div>
+
+      <div class="grade-sabores">
+
+        <article class="card-sabor" data-nome="Morango com Manjericão" data-preco="18">
+          <figure>
+            <img src="img/sabor-morango.jpg" alt="Gelato de morango com manjericão">
+          </figure>
+          <div class="card-sabor-info">
+            <h3>Morango com Manjericão</h3>
+            <p>Morangos maduros, um toque de manjericão fresco e raspas de limão</p>
+            <div class="card-sabor-rodape">
+              <span class="preco">R$ 18</span>
+              <button class="botao-adicionar" type="button">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-sabor" data-nome="Pistache Torrado" data-preco="22">
+          <figure>
+            <img src="img/sabor-pistache.jpg" alt="Gelato de pistache torrado">
+          </figure>
+          <div class="card-sabor-info">
+            <h3>Pistache Torrado</h3>
+            <p>Pistaches torrados moídos até virar uma pasta cremosa</p>
+            <div class="card-sabor-rodape">
+              <span class="preco">R$ 22</span>
+              <button class="botao-adicionar" type="button">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-sabor" data-nome="Maracujá com Coco" data-preco="18">
+          <figure>
+            <img src="img/sabor-maracuja.webp" alt="Sorbet de maracujá com coco">
+          </figure>
+          <div class="card-sabor-info">
+            <h3>Maracujá com Coco</h3>
+            <p>Sorbet de maracujá azedinho com lascas de coco tostado</p>
+            <div class="card-sabor-rodape">
+              <span class="preco">R$ 18</span>
+              <button class="botao-adicionar" type="button">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-sabor" data-nome="Chocolate 70% com Flor de Sal" data-preco="20">
+          <figure>
+            <img src="img/sabor-chocolate.jpg" alt="Gelato de chocolate 70% com flor de sal">
+          </figure>
+          <div class="card-sabor-info">
+            <h3>Chocolate 70% com Flor de Sal</h3>
+            <p>Chocolate belga 70% cacau com uma pitada de flor de sal</p>
+            <div class="card-sabor-rodape">
+              <span class="preco">R$ 20</span>
+              <button class="botao-adicionar" type="button">Adicionar</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section class="sobre" id="sobre">
+      <div class="sobre-imagem">
+        <img src="img/sobre-producao.jpg" alt="Produção artesanal do gelato na sorveteria">
+      </div>
+      <div class="sobre-texto">
+        <h2>Da fruta à colher, sem pressa.</h2>
+        <p>A Gelato Maré nasceu de uma viagem ao litoral e da vontade de recriar aquele gosto de fruta colhida na hora. Produzimos em pequenos lotes, todos os dias, com frutas da estação e ingredientes que a gente escolhe a dedo.</p>
+        <p>Nada de conservantes ou bases prontas: só leite, fruta, açúcar e tempo.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO / FORMULÁRIO ===================== -->
+    <section class="contato" id="contato">
+      <div class="secao-cabecalho">
+        <h2>Fale com a gente</h2>
+        <p>Dúvidas, encomendas ou eventos — é só mandar uma mensagem.</p>
+      </div>
+
+      <form class="form-contato" id="formContato">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="campo campo-largo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="botao botao-primario">Enviar mensagem</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===================== RESUMO DO PEDIDO ===================== -->
+  <div class="resumo-pedido" id="resumoPedido">
+    <div class="resumo-caixa">
+      <div class="resumo-cabecalho">
+        <h3>Seu pedido</h3>
+        <span class="resumo-total" id="resumoTotal">R$ 0</span>
+      </div>
+      <ul class="resumo-lista" id="resumoLista">
+        <li class="resumo-vazio">Nenhum sabor adicionado ainda.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="rodape">
+    <div class="rodape-container">
+      <p class="logo logo-rodape">Gelato Maré</p>
+      <p>Rua das Conchas, 142 — Centro</p>
+      <p>contato@gelatomare.com.br</p>
+      <p class="rodape-copy">&copy; 2026 Gelato Maré. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
